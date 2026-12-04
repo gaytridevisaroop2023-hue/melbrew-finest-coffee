@@ -1,7 +1,6 @@
-// Add the shop's WhatsApp number with country code and digits only for direct ordering.
-// Leave blank to open WhatsApp's contact chooser with the order message prefilled.
+// Pakistan country code +92 followed by the number without its leading 0.
 const MELBREW_CONFIG = {
-  whatsappPhone: "",
+  whatsappPhone: "9221111052883",
   contactEmail: "hello@melbrew.coffee",
 };
 
