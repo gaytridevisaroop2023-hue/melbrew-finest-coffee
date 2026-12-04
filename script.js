@@ -1,18 +1,19 @@
-// Add the shop's WhatsApp number with country code and digits only to enable ordering.
+// Add the shop's WhatsApp number with country code and digits only for direct ordering.
+// Leave blank to open WhatsApp's contact chooser with the order message prefilled.
 const MELBREW_CONFIG = {
   whatsappPhone: "",
   contactEmail: "hello@melbrew.coffee",
 };
 
 const PRODUCTS = {
-  espresso: { name: "Espresso", price: 300, detail: "A rich, smooth shot" },
-  cappuccino: { name: "Cappuccino", price: 450, detail: "Velvety foam, just right" },
-  latte: { name: "Latte", price: 475, detail: "Silky steamed milk" },
-  mocha: { name: "Mocha", price: 500, detail: "House espresso and dark chocolate" },
-  americano: { name: "Americano", price: 350, detail: "Clean, bold, uncomplicated" },
-  "iced-coffee": { name: "Iced Coffee", price: 450, detail: "Slow-brewed and poured over ice" },
-  "sunday-kind": { name: "Sunday Kind · 250g", price: 1800, detail: "Milk chocolate, orange, honey" },
-  "good-company": { name: "Good Company · 250g", price: 1900, detail: "Dark cocoa, pecan, maple" },
+  espresso: { name: "Espresso", price: 450, detail: "A rich, smooth shot" },
+  cappuccino: { name: "Cappuccino", price: 650, detail: "Velvety foam, just right" },
+  latte: { name: "Latte", price: 700, detail: "Silky steamed milk" },
+  mocha: { name: "Mocha", price: 750, detail: "House espresso and dark chocolate" },
+  americano: { name: "Americano", price: 550, detail: "Clean, bold, uncomplicated" },
+  "iced-coffee": { name: "Iced Coffee", price: 650, detail: "Slow-brewed and poured over ice" },
+  "sunday-kind": { name: "Sunday Kind · 250g", price: 2500, detail: "Milk chocolate, orange, honey" },
+  "good-company": { name: "Good Company · 250g", price: 2800, detail: "Dark cocoa, pecan, maple" },
 };
 
 const STORAGE_KEY = "melbrew-cart-v1";
@@ -55,8 +56,8 @@ function saveCart() {
   }
 }
 
-function formatPrice(cents) {
-  return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(cents / 100);
+function formatPrice(rupees) {
+  return `Rs ${new Intl.NumberFormat("en-PK").format(rupees)}`;
 }
 
 function renderCart() {
@@ -78,14 +79,17 @@ function renderCart() {
           <button type="button" data-cart-action="increase" data-id="${id}" aria-label="Add one ${product.name}">+</button>
         </div>
       </div>
-      <strong class="cart-line-total">${formatPrice(product.price * quantity)}</strong>
+      <div class="cart-line-side">
+        <strong class="cart-line-total">${formatPrice(product.price * quantity)}</strong>
+        <button class="remove-item" type="button" data-cart-action="remove" data-id="${id}" aria-label="Remove ${product.name} from bag">Remove</button>
+      </div>
     </article>`;
   }).join("");
 
   cartEmpty.classList.toggle("is-visible", itemCount === 0);
   cartFooter.hidden = itemCount === 0;
-  whatsappButton.disabled = itemCount === 0 || !MELBREW_CONFIG.whatsappPhone;
-  whatsappHint.hidden = Boolean(MELBREW_CONFIG.whatsappPhone) || itemCount === 0;
+  whatsappButton.disabled = itemCount === 0;
+  whatsappHint.hidden = itemCount === 0;
 }
 
 function showToast(message) {
@@ -148,7 +152,9 @@ document.addEventListener("click", (event) => {
   const { id } = quantityButton.dataset;
   if (!Object.hasOwn(cart, id)) return;
 
-  if (quantityButton.dataset.cartAction === "increase") {
+  if (quantityButton.dataset.cartAction === "remove") {
+    delete cart[id];
+  } else if (quantityButton.dataset.cartAction === "increase") {
     cart[id] = Math.min(cart[id] + 1, 99);
   } else if (quantityButton.dataset.cartAction === "decrease") {
     cart[id] -= 1;
@@ -167,24 +173,54 @@ document.addEventListener("keydown", (event) => {
 });
 
 whatsappButton.addEventListener("click", () => {
-  if (!MELBREW_CONFIG.whatsappPhone || Object.keys(cart).length === 0) return;
+  if (Object.keys(cart).length === 0) return;
   const orderLines = Object.entries(cart).map(([id, quantity]) =>
     `${quantity} × ${PRODUCTS[id].name} — ${formatPrice(PRODUCTS[id].price * quantity)}`
   );
   const total = Object.entries(cart).reduce((sum, [id, quantity]) => sum + PRODUCTS[id].price * quantity, 0);
   const message = `Hello MELBREW! I'd like to order:\n${orderLines.join("\n")}\nSubtotal: ${formatPrice(total)}`;
   const phone = MELBREW_CONFIG.whatsappPhone.replace(/\D/g, "");
-  if (!phone) {
-    showToast("Add a valid WhatsApp number in script.js to order.");
+  if (phone && (phone.length < 8 || phone.length > 15)) {
+    showToast("Check the WhatsApp number in script.js and include its country code.");
     return;
   }
-  window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+  const destination = phone ? `https://wa.me/${phone}` : "https://wa.me/";
+  window.open(`${destination}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
 });
 
-document.querySelector("#contact-form").addEventListener("submit", (event) => {
+const contactForm = document.querySelector("#contact-form");
+const contactFields = [...contactForm.querySelectorAll("input, textarea")];
+
+function validateContactField(field) {
+  field.setCustomValidity("");
+  const value = field.value.trim();
+
+  if (!value) return;
+  if (field.name === "name" && value.length < 2) {
+    field.setCustomValidity("Please enter a name with at least 2 characters.");
+  } else if (field.name === "email" && field.validity.typeMismatch) {
+    field.setCustomValidity("Please enter a valid email address.");
+  } else if (field.name === "message" && value.length < 10) {
+    field.setCustomValidity("Please enter a message with at least 10 characters.");
+  }
+}
+
+contactFields.forEach((field) => {
+  field.addEventListener("input", () => validateContactField(field));
+  field.addEventListener("blur", () => validateContactField(field));
+});
+
+contactForm.addEventListener("submit", (event) => {
   event.preventDefault();
   const form = event.currentTarget;
-  if (!form.reportValidity()) return;
+  contactFields.forEach((field) => {
+    field.value = field.value.trim();
+    validateContactField(field);
+  });
+  if (!form.reportValidity()) {
+    document.querySelector("#form-status").textContent = "Please correct the highlighted fields before sending.";
+    return;
+  }
 
   const formData = new FormData(form);
   const subject = `A note from ${formData.get("name")}`;

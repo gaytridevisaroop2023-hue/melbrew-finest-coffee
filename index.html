@@ -1,14 +1,18 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-PK">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f6f1e8" />
-    <meta name="description" content="MELBREW — Finest Coffee. Thoughtfully sourced, freshly brewed, and made for your everyday moments." />
-    <title>MELBREW — Finest Coffee</title>
+    <meta name="description" content="Discover MELBREW's thoughtfully sourced coffee, freshly brewed favorites and small-batch beans. Find your next everyday ritual." />
+    <meta property="og:title" content="MELBREW — Finest Coffee" />
+    <meta property="og:description" content="Thoughtfully sourced beans, a little extra care, and a cup that makes you glad you got out of bed." />
+    <meta property="og:type" content="website" />
+    <title>MELBREW — Finest Coffee | Freshly Brewed Favorites</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233b2b20'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-family='Georgia' font-size='42' fill='%23c99a5c'%3Em%3C/text%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="style.css" />
     <script src="script.js" defer></script>
@@ -33,7 +37,7 @@
         <a href="#reviews">Kind words</a>
         <a href="#contact">Visit us</a>
       </nav>
-      <button class="cart-trigger" type="button" aria-label="Open shopping bag">
+      <button class="cart-trigger" type="button" aria-label="Open shopping bag" aria-expanded="false" aria-controls="cart-drawer">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>
         <span>Bag</span><span class="cart-count" aria-live="polite">0</span>
       </button>
@@ -52,7 +56,7 @@
           <div class="hero-signoff"><span class="signoff-star" aria-hidden="true">✳</span><span>GOOD BEANS. GOOD PEOPLE.<br /><strong>GREAT LITTLE MOMENTS.</strong></span></div>
         </div>
         <div class="hero-image-wrap">
-          <img class="hero-image" src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1400&q=88" alt="Freshly brewed coffee on a sunlit cafe table" fetchpriority="high" />
+          <img class="hero-image" src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1200&q=78" srcset="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=640&q=76 640w, https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1200&q=78 1200w" sizes="(max-width: 620px) 90vw, 48vw" alt="Freshly brewed coffee on a sunlit cafe table" fetchpriority="high" decoding="async" />
           <div class="hero-image-caption"><span>01 — YOUR DAILY RITUAL</span><span>EST. WITH LOVE</span></div>
           <div class="hero-stamp"><span>GOOD DAYS START WITH</span><strong>m</strong><span>FINEST COFFEE · ALWAYS</span></div>
         </div>
@@ -65,7 +69,7 @@
 
       <section class="about section-pad" id="about">
         <div class="about-image-wrap reveal">
-          <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=1100&q=85" alt="Barista preparing coffee in a warm neighborhood cafe" loading="lazy" />
+          <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=900&q=78" srcset="https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=480&q=76 480w, https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=900&q=78 900w" sizes="(max-width: 620px) 90vw, 43vw" alt="Barista preparing coffee in a warm neighborhood cafe" loading="lazy" decoding="async" />
           <span class="image-note">A LITTLE CARE GOES A LONG WAY.</span>
         </div>
         <div class="about-copy reveal">
@@ -85,16 +89,16 @@
         </div>
         <div class="menu-layout">
           <div class="menu-photo reveal">
-            <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1000&q=85" alt="Coffee and pastries ready to enjoy" loading="lazy" />
+            <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=850&q=78" srcset="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=480&q=76 480w, https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=850&q=78 850w" sizes="(max-width: 620px) 90vw, 38vw" alt="Coffee and pastries ready to enjoy" loading="lazy" decoding="async" />
             <span class="menu-photo-label">YOUR TABLE'S WAITING</span>
           </div>
           <div class="menu-list reveal" aria-label="Coffee menu">
-            <article class="menu-item"><div><h3>Espresso</h3><p>Rich, smooth, no nonsense.</p></div><span class="menu-dots"></span><span class="menu-price">$3.00</span><button class="add-small" type="button" data-add="espresso" aria-label="Add Espresso to bag">+</button></article>
-            <article class="menu-item"><div><h3>Cappuccino</h3><p>Velvety foam, just the right balance.</p></div><span class="menu-dots"></span><span class="menu-price">$4.50</span><button class="add-small" type="button" data-add="cappuccino" aria-label="Add Cappuccino to bag">+</button></article>
-            <article class="menu-item"><div><h3>Latte</h3><p>Silky steamed milk, made to linger.</p></div><span class="menu-dots"></span><span class="menu-price">$4.75</span><button class="add-small" type="button" data-add="latte" aria-label="Add Latte to bag">+</button></article>
-            <article class="menu-item"><div><h3>Mocha</h3><p>Dark chocolate meets our house espresso.</p></div><span class="menu-dots"></span><span class="menu-price">$5.00</span><button class="add-small" type="button" data-add="mocha" aria-label="Add Mocha to bag">+</button></article>
-            <article class="menu-item"><div><h3>Americano</h3><p>Clean, bold, beautifully uncomplicated.</p></div><span class="menu-dots"></span><span class="menu-price">$3.50</span><button class="add-small" type="button" data-add="americano" aria-label="Add Americano to bag">+</button></article>
-            <article class="menu-item"><div><h3>Iced Coffee</h3><p>Slow-brewed and poured over ice.</p></div><span class="menu-dots"></span><span class="menu-price">$4.50</span><button class="add-small" type="button" data-add="iced-coffee" aria-label="Add Iced Coffee to bag">+</button></article>
+            <article class="menu-item"><div><h3>Espresso</h3><p>Rich, smooth, no nonsense.</p></div><span class="menu-dots"></span><span class="menu-price">Rs 450</span><button class="add-small" type="button" data-add="espresso" aria-label="Add Espresso to bag">+</button></article>
+            <article class="menu-item"><div><h3>Cappuccino</h3><p>Velvety foam, just the right balance.</p></div><span class="menu-dots"></span><span class="menu-price">Rs 650</span><button class="add-small" type="button" data-add="cappuccino" aria-label="Add Cappuccino to bag">+</button></article>
+            <article class="menu-item"><div><h3>Latte</h3><p>Silky steamed milk, made to linger.</p></div><span class="menu-dots"></span><span class="menu-price">Rs 700</span><button class="add-small" type="button" data-add="latte" aria-label="Add Latte to bag">+</button></article>
+            <article class="menu-item"><div><h3>Mocha</h3><p>Dark chocolate meets our house espresso.</p></div><span class="menu-dots"></span><span class="menu-price">Rs 750</span><button class="add-small" type="button" data-add="mocha" aria-label="Add Mocha to bag">+</button></article>
+            <article class="menu-item"><div><h3>Americano</h3><p>Clean, bold, beautifully uncomplicated.</p></div><span class="menu-dots"></span><span class="menu-price">Rs 550</span><button class="add-small" type="button" data-add="americano" aria-label="Add Americano to bag">+</button></article>
+            <article class="menu-item"><div><h3>Iced Coffee</h3><p>Slow-brewed and poured over ice.</p></div><span class="menu-dots"></span><span class="menu-price">Rs 650</span><button class="add-small" type="button" data-add="iced-coffee" aria-label="Add Iced Coffee to bag">+</button></article>
             <p class="menu-footnote">All espresso drinks can be made with oat milk. Just ask.</p>
           </div>
         </div>
@@ -108,17 +112,17 @@
         <div class="offer-grid">
           <article class="offer-card offer-card-one reveal">
             <div class="offer-image">
-              <img src="https://images.unsplash.com/photo-1559525839-b184a4d698c7?auto=format&fit=crop&w=1000&q=85" alt="Freshly roasted whole coffee beans" loading="lazy" />
+              <img src="https://images.unsplash.com/photo-1559525839-b184a4d698c7?auto=format&fit=crop&w=850&q=78" srcset="https://images.unsplash.com/photo-1559525839-b184a4d698c7?auto=format&fit=crop&w=480&q=76 480w, https://images.unsplash.com/photo-1559525839-b184a4d698c7?auto=format&fit=crop&w=850&q=78 850w" sizes="(max-width: 620px) 90vw, 44vw" alt="Freshly roasted whole coffee beans" loading="lazy" decoding="async" />
               <span class="offer-label">HOUSE FAVOURITE</span>
             </div>
-            <div class="offer-details"><div><p class="product-kicker">WHOLE BEAN · 250G</p><h3>Sunday Kind</h3><p>Milk chocolate · orange · honey</p></div><div class="offer-buy"><strong>$18.00</strong><button class="button button-small" type="button" data-add="sunday-kind">Add to bag <span aria-hidden="true">+</span></button></div></div>
+            <div class="offer-details"><div><p class="product-kicker">WHOLE BEAN · 250G</p><h3>Sunday Kind</h3><p>Milk chocolate · orange · honey</p></div><div class="offer-buy"><strong>Rs 2,500</strong><button class="button button-small" type="button" data-add="sunday-kind">Add to bag <span aria-hidden="true">+</span></button></div></div>
           </article>
           <article class="offer-card offer-card-two reveal">
             <div class="offer-image">
-              <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=1000&q=85" alt="A freshly poured coffee served in a ceramic cup" loading="lazy" />
+              <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=850&q=78" srcset="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=480&q=76 480w, https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=850&q=78 850w" sizes="(max-width: 620px) 90vw, 44vw" alt="A freshly poured coffee served in a ceramic cup" loading="lazy" decoding="async" />
               <span class="offer-label">A LITTLE BOLDER</span>
             </div>
-            <div class="offer-details"><div><p class="product-kicker">WHOLE BEAN · 250G</p><h3>Good Company</h3><p>Dark cocoa · toasted pecan · maple</p></div><div class="offer-buy"><strong>$19.00</strong><button class="button button-small" type="button" data-add="good-company">Add to bag <span aria-hidden="true">+</span></button></div></div>
+            <div class="offer-details"><div><p class="product-kicker">WHOLE BEAN · 250G</p><h3>Good Company</h3><p>Dark cocoa · toasted pecan · maple</p></div><div class="offer-buy"><strong>Rs 2,800</strong><button class="button button-small" type="button" data-add="good-company">Add to bag <span aria-hidden="true">+</span></button></div></div>
           </article>
         </div>
       </section>
@@ -144,10 +148,10 @@
       <section class="gallery-section">
         <div class="gallery-heading"><p class="eyebrow"><span class="eyebrow-rule"></span> LITTLE MOMENTS AT MELBREW</p><h2>Good things, <em>brewing.</em></h2></div>
         <div class="gallery-grid">
-          <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=650&q=80" alt="Coffee brewing beside a fresh pastry" loading="lazy" />
-          <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=650&q=80" alt="Warm and welcoming coffee shop interior" loading="lazy" />
-          <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=650&q=80" alt="Pour-over coffee made with care" loading="lazy" />
-          <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=650&q=80" alt="A sunny cafe corner ready for a catch-up" loading="lazy" />
+          <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=500&q=75" alt="Coffee brewing beside a fresh pastry" loading="lazy" decoding="async" />
+          <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=500&q=75" alt="Warm and welcoming coffee shop interior" loading="lazy" decoding="async" />
+          <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=500&q=75" alt="Pour-over coffee made with care" loading="lazy" decoding="async" />
+          <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=500&q=75" alt="A sunny cafe corner ready for a catch-up" loading="lazy" decoding="async" />
         </div>
       </section>
 
@@ -166,11 +170,11 @@
           <p class="form-kicker">A NOTE TO THE COFFEE PEOPLE</p>
           <h3>What's on your mind?</h3>
           <label for="contact-name">Your name</label>
-          <input id="contact-name" name="name" type="text" autocomplete="name" placeholder="How should we say hello?" required />
+          <input id="contact-name" name="name" type="text" autocomplete="name" minlength="2" maxlength="80" placeholder="How should we say hello?" required />
           <label for="contact-email">Email address</label>
-          <input id="contact-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
+          <input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required />
           <label for="contact-message">Your message</label>
-          <textarea id="contact-message" name="message" rows="3" placeholder="Tell us a little something..." required></textarea>
+          <textarea id="contact-message" name="message" rows="3" minlength="10" maxlength="2000" placeholder="Tell us a little something..." required></textarea>
           <button class="button button-dark form-submit" type="submit">Send us a note <span aria-hidden="true">↗</span></button>
           <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
         </form>
@@ -196,10 +200,10 @@
       <div class="cart-items" aria-live="polite"></div>
       <div class="cart-empty"><span aria-hidden="true">☕</span><p>Your bag's taking a little breather.</p><button class="text-link cart-continue" type="button">Find something lovely <span aria-hidden="true">↗</span></button></div>
       <div class="cart-footer">
-        <div class="cart-subtotal"><span>Subtotal</span><strong>$0.00</strong></div>
+        <div class="cart-subtotal"><span>Subtotal</span><strong>Rs 0</strong></div>
         <p class="cart-note">Shipping and taxes calculated at checkout.</p>
         <button class="button button-dark whatsapp-order" type="button">Order on WhatsApp <span aria-hidden="true">↗</span></button>
-        <p class="whatsapp-hint">Add your WhatsApp business number in <code>script.js</code> to enable ordering.</p>
+        <p class="whatsapp-hint">Choose a WhatsApp contact to share your order, or add your business number in <code>script.js</code> for direct ordering.</p>
       </div>
     </aside>
     <div class="toast" role="status" aria-live="polite"></div>
