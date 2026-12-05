@@ -63,7 +63,7 @@ h1 em, h2 em { color: var(--brown); font-weight: 500; }
 .scroll-cue > span { width: 1px; height: 30px; background: var(--gold); }
 .promise-strip { min-height: 56px; display: flex; align-items: center; justify-content: space-around; gap: 20px; overflow: hidden; padding: 10px 4%; background: #e6dece; color: #4a3b2e; white-space: nowrap; font-size: 8px; font-weight: 600; letter-spacing: .15em; }
 .promise-strip b { color: #b8794a; font-size: 14px; }
-.section-pad { padding: 100px 9%; }
+.section-pad { padding: 82px 9%; }
 .about { display: grid; grid-template-columns: 1fr .9fr; gap: 10%; align-items: center; }
 .about-image-wrap { min-height: 450px; position: relative; }
 .about-image-wrap img { height: 450px; object-fit: cover; }
@@ -275,8 +275,12 @@ h1 em, h2 em { color: var(--brown); font-weight: 500; }
 .checkout-form[hidden], .order-confirmation[hidden] { display: none; }
 .toast { position: fixed; bottom: 20px; left: 50%; z-index: 12; padding: 11px 17px; background: var(--deep-brown); color: white; opacity: 0; pointer-events: none; transform: translate(-50%, 10px); transition: opacity .2s, transform .2s; font-size: 9px; }
 .toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
-.reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
-.reveal.is-visible { opacity: 1; transform: translateY(0); }
+.reveal { opacity: 1; transform: none; }
+.reveal.is-visible { animation: section-reveal .65s ease both; }
+@keyframes section-reveal {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 
 @media (min-width: 1500px) {
   .hero { padding-left: max(8.5%, calc((100% - 1300px)/2)); padding-right: max(8.5%, calc((100% - 1300px)/2)); }
@@ -320,7 +324,7 @@ h1 em, h2 em { color: var(--brown); font-weight: 500; }
   .hero-stamp span { font-size: 4px; }
   .scroll-cue { display: none; }
   .promise-strip { justify-content: flex-start; gap: 18px; min-height: 49px; font-size: 7px; }
-  .section-pad { padding: 68px 5%; }
+  .section-pad { padding: 56px 5%; }
   .about { grid-template-columns: 1fr; gap: 34px; }
   .about-image-wrap, .about-image-wrap img { min-height: 330px; height: 330px; }
   .about-copy { padding: 0 0 24px; }
