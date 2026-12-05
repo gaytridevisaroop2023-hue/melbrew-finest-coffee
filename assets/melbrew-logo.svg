@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 88" role="img">
+  <circle cx="44" cy="44" r="39" fill="#3b2b20"/>
+  <path d="M47 18c-14 3-23 13-22 26 1 11 9 23 19 26 11 3 22-4 25-16 4-14-6-33-22-36Z" fill="#c99a5c"/>
+  <path d="M31 62c10-15 19-25 34-36" fill="none" stroke="#3b2b20" stroke-linecap="round" stroke-width="3"/>
+  <text x="99" y="46" fill="#30271f" font-family="Georgia,serif" font-size="35" font-weight="600" letter-spacing="3">MELBREW</text>
+  <text x="101" y="69" fill="#694532" font-family="Georgia,serif" font-size="12" font-style="italic" letter-spacing="1.1">Every Sip Tells a Story</text>
+</svg>

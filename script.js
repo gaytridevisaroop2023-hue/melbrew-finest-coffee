@@ -1,6 +1,7 @@
 // Set Pakistan country code +92 followed by the number without its leading 0.
 const MELBREW_CONFIG = {
   whatsappPhone: "",
+  instagramUrl: "",
 };
 
 const PRODUCTS = {
@@ -13,6 +14,9 @@ const PRODUCTS = {
   "caramel-macchiato": { name: "Caramel Macchiato", price: 850, detail: "Espresso, creamy milk, and caramel" },
   "cold-coffee": { name: "Cold Coffee", price: 700, detail: "Cool, creamy, and ready for sunny days" },
   frappe: { name: "Frappe", price: 800, detail: "Blended coffee, frothy and refreshing" },
+  "flat-white": { name: "Flat White", price: 700, detail: "Double espresso with silky microfoam" },
+  cortado: { name: "Cortado", price: 600, detail: "Espresso softened with warm milk" },
+  "vanilla-latte": { name: "Vanilla Latte", price: 800, detail: "Espresso, smooth milk, and vanilla" },
   "sunday-kind": { name: "Sunday Kind · 250g", price: 2500, detail: "Milk chocolate, orange, honey" },
   "good-company": { name: "Good Company · 250g", price: 2800, detail: "Dark cocoa, pecan, maple" },
 };
@@ -58,7 +62,15 @@ function saveCart() {
 }
 
 function formatPrice(rupees) {
-  return `Rs ${new Intl.NumberFormat("en-PK").format(rupees)}`;
+  return `PKR ${new Intl.NumberFormat("en-PK").format(rupees)}`;
+}
+
+function getWhatsAppPhone() {
+  return MELBREW_CONFIG.whatsappPhone.replace(/\D/g, "");
+}
+
+function isValidWhatsAppPhone(phone) {
+  return phone.length >= 8 && phone.length <= 15;
 }
 
 function renderProductPrices() {
@@ -187,29 +199,43 @@ whatsappButton.addEventListener("click", () => {
     `${quantity} × ${PRODUCTS[id].name} — ${formatPrice(PRODUCTS[id].price * quantity)}`
   );
   const total = Object.entries(cart).reduce((sum, [id, quantity]) => sum + PRODUCTS[id].price * quantity, 0);
-  const message = `Hello MELBREW! I'd like to order:\n${orderLines.join("\n")}\nSubtotal: ${formatPrice(total)}`;
-  const phone = MELBREW_CONFIG.whatsappPhone.replace(/\D/g, "");
-  if (!phone) {
-    showToast("WhatsApp ordering is not set up yet. Add the shop number in script.js.");
-    return;
-  }
-  if (phone && (phone.length < 8 || phone.length > 15)) {
+  const message = `Hello MELBREW! I'd like to order:\n${orderLines.join("\n")}\nTotal: ${formatPrice(total)}`;
+  const phone = getWhatsAppPhone();
+  if (phone && !isValidWhatsAppPhone(phone)) {
     showToast("Check the WhatsApp number in script.js and include its country code.");
     return;
   }
   const destination = phone ? `https://wa.me/${phone}` : "https://wa.me/";
+  if (!phone) showToast("Choose MELBREW in WhatsApp to send your order.");
   window.open(`${destination}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
 });
 
 const contactForm = document.querySelector("#contact-form");
 const contactFields = [...contactForm.querySelectorAll("input, textarea")];
 const contactPhone = document.querySelector("#contact-phone");
-const configuredPhone = MELBREW_CONFIG.whatsappPhone.replace(/\D/g, "");
+const configuredPhone = getWhatsAppPhone();
 
-if (configuredPhone) {
+if (configuredPhone && isValidWhatsAppPhone(configuredPhone)) {
   contactPhone.href = `tel:+${configuredPhone}`;
   contactPhone.textContent = `+${configuredPhone}`;
   document.querySelector(".whatsapp-hint").textContent = `Your order will open in WhatsApp for MELBREW at +${configuredPhone}.`;
+} else if (configuredPhone) {
+  console.error("Set MELBREW_CONFIG.whatsappPhone to 8–15 digits including the country code.");
+}
+
+const instagramUrl = MELBREW_CONFIG.instagramUrl.trim();
+if (instagramUrl) {
+  if (!/^https:\/\/(?:www\.)?instagram\.com\/[^/?#]+\/?(?:\?.*)?$/.test(instagramUrl)) {
+    console.error("Set MELBREW_CONFIG.instagramUrl to the shop's HTTPS Instagram profile URL.");
+  } else {
+    document.querySelectorAll(".instagram-link").forEach((link) => {
+      link.href = instagramUrl;
+      link.hidden = false;
+    });
+    document.querySelectorAll(".instagram-placeholder").forEach((placeholder) => {
+      placeholder.hidden = true;
+    });
+  }
 }
 
 function validateContactField(field) {
@@ -244,14 +270,16 @@ contactForm.addEventListener("submit", (event) => {
   }
 
   const formData = new FormData(form);
-  if (!configuredPhone) {
-    document.querySelector("#form-status").textContent = "This form is a preview and is not connected yet. Add the shop WhatsApp number in script.js to enable sending.";
+  if (configuredPhone && !isValidWhatsAppPhone(configuredPhone)) {
+    document.querySelector("#form-status").textContent = "Check the WhatsApp number in script.js and include its country code.";
     return;
   }
-
   const message = `Hello MELBREW! My name is ${formData.get("name")} (${formData.get("email")}). ${formData.get("message")}`;
-  document.querySelector("#form-status").textContent = "Opening WhatsApp with your message.";
-  window.open(`https://wa.me/${configuredPhone}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+  document.querySelector("#form-status").textContent = configuredPhone
+    ? "Opening WhatsApp with your message."
+    : "Choose MELBREW in WhatsApp to send your message.";
+  const destination = configuredPhone ? `https://wa.me/${configuredPhone}` : "https://wa.me/";
+  window.open(`${destination}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
 });
 
 document.querySelector("#year").textContent = String(new Date().getFullYear());
