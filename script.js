@@ -96,7 +96,6 @@ function renderCart() {
 
   document.querySelector(".cart-count").textContent = String(itemCount);
   document.querySelector(".cart-subtotal strong").textContent = formatPrice(subtotal);
-  document.querySelector(".cart-total strong").textContent = formatPrice(subtotal);
   cartItems.innerHTML = entries.map(([id, quantity]) => {
     const product = PRODUCTS[id];
     return `<article class="cart-line">
