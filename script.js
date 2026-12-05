@@ -1,16 +1,18 @@
-// Pakistan country code +92 followed by the number without its leading 0.
+// Set Pakistan country code +92 followed by the number without its leading 0.
 const MELBREW_CONFIG = {
-  whatsappPhone: "9221111052883",
-  contactEmail: "hello@melbrew.coffee",
+  whatsappPhone: "",
 };
 
 const PRODUCTS = {
   espresso: { name: "Espresso", price: 450, detail: "A rich, smooth shot" },
   cappuccino: { name: "Cappuccino", price: 650, detail: "Velvety foam, just right" },
-  latte: { name: "Latte", price: 700, detail: "Silky steamed milk" },
+  latte: { name: "Cafe Latte", price: 700, detail: "Silky steamed milk" },
   mocha: { name: "Mocha", price: 750, detail: "House espresso and dark chocolate" },
   americano: { name: "Americano", price: 550, detail: "Clean, bold, uncomplicated" },
   "iced-coffee": { name: "Iced Coffee", price: 650, detail: "Slow-brewed and poured over ice" },
+  "caramel-macchiato": { name: "Caramel Macchiato", price: 850, detail: "Espresso, creamy milk, and caramel" },
+  "cold-coffee": { name: "Cold Coffee", price: 700, detail: "Cool, creamy, and ready for sunny days" },
+  frappe: { name: "Frappe", price: 800, detail: "Blended coffee, frothy and refreshing" },
   "sunday-kind": { name: "Sunday Kind · 250g", price: 2500, detail: "Milk chocolate, orange, honey" },
   "good-company": { name: "Good Company · 250g", price: 2800, detail: "Dark cocoa, pecan, maple" },
 };
@@ -59,6 +61,13 @@ function formatPrice(rupees) {
   return `Rs ${new Intl.NumberFormat("en-PK").format(rupees)}`;
 }
 
+function renderProductPrices() {
+  document.querySelectorAll("[data-product-price]").forEach((price) => {
+    const product = PRODUCTS[price.dataset.productPrice];
+    if (product) price.textContent = formatPrice(product.price);
+  });
+}
+
 function renderCart() {
   const entries = Object.entries(cart);
   const itemCount = entries.reduce((sum, [, quantity]) => sum + quantity, 0);
@@ -66,6 +75,7 @@ function renderCart() {
 
   document.querySelector(".cart-count").textContent = String(itemCount);
   document.querySelector(".cart-subtotal strong").textContent = formatPrice(subtotal);
+  document.querySelector(".cart-total strong").textContent = formatPrice(subtotal);
   cartItems.innerHTML = entries.map(([id, quantity]) => {
     const product = PRODUCTS[id];
     return `<article class="cart-line">
@@ -179,6 +189,10 @@ whatsappButton.addEventListener("click", () => {
   const total = Object.entries(cart).reduce((sum, [id, quantity]) => sum + PRODUCTS[id].price * quantity, 0);
   const message = `Hello MELBREW! I'd like to order:\n${orderLines.join("\n")}\nSubtotal: ${formatPrice(total)}`;
   const phone = MELBREW_CONFIG.whatsappPhone.replace(/\D/g, "");
+  if (!phone) {
+    showToast("WhatsApp ordering is not set up yet. Add the shop number in script.js.");
+    return;
+  }
   if (phone && (phone.length < 8 || phone.length > 15)) {
     showToast("Check the WhatsApp number in script.js and include its country code.");
     return;
@@ -189,6 +203,14 @@ whatsappButton.addEventListener("click", () => {
 
 const contactForm = document.querySelector("#contact-form");
 const contactFields = [...contactForm.querySelectorAll("input, textarea")];
+const contactPhone = document.querySelector("#contact-phone");
+const configuredPhone = MELBREW_CONFIG.whatsappPhone.replace(/\D/g, "");
+
+if (configuredPhone) {
+  contactPhone.href = `tel:+${configuredPhone}`;
+  contactPhone.textContent = `+${configuredPhone}`;
+  document.querySelector(".whatsapp-hint").textContent = `Your order will open in WhatsApp for MELBREW at +${configuredPhone}.`;
+}
 
 function validateContactField(field) {
   field.setCustomValidity("");
@@ -222,13 +244,18 @@ contactForm.addEventListener("submit", (event) => {
   }
 
   const formData = new FormData(form);
-  const subject = `A note from ${formData.get("name")}`;
-  const body = `From: ${formData.get("name")} (${formData.get("email")})\n\n${formData.get("message")}`;
-  document.querySelector("#form-status").textContent = "Opening an email draft for you to send.";
-  window.location.href = `mailto:${MELBREW_CONFIG.contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  if (!configuredPhone) {
+    document.querySelector("#form-status").textContent = "This form is a preview and is not connected yet. Add the shop WhatsApp number in script.js to enable sending.";
+    return;
+  }
+
+  const message = `Hello MELBREW! My name is ${formData.get("name")} (${formData.get("email")}). ${formData.get("message")}`;
+  document.querySelector("#form-status").textContent = "Opening WhatsApp with your message.";
+  window.open(`https://wa.me/${configuredPhone}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
 });
 
 document.querySelector("#year").textContent = String(new Date().getFullYear());
+renderProductPrices();
 renderCart();
 
 if ("IntersectionObserver" in window) {
