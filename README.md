@@ -9,7 +9,10 @@ MELBREW is a responsive, static coffee shop website built with HTML, CSS, and va
 ## Customize
 
 - Edit drink prices and descriptions in the `PRODUCTS` object in `script.js`. Menu prices are sample PKR values rendered from this object.
-- For direct WhatsApp ordering, set `MELBREW_CONFIG.whatsappPhone` to the country code and number using digits only (for example, `92` followed by the number without its leading `0`). Without a configured number, customers can still open a WhatsApp draft and choose the shop contact.
+- Set `MELBREW_CONFIG.deliveryFeePKR` to the confirmed non-negative whole-number fee. It is `null` until MELBREW sets its delivery charge, so checkout asks the shop to confirm the fee before accepting a final total.
+- For direct WhatsApp ordering, set `MELBREW_CONFIG.whatsappPhone` to the country code and number using digits only (for example, `92` followed by the number without its leading `0`). Without a configured shop number, customers can open a prefilled WhatsApp draft and choose the MELBREW contact themselves.
+- The checkout currently prepares a COD order message and a browser-generated order ID. A static GitHub Pages site cannot securely save or transmit an order to MELBREW, confirm receipt, or guarantee a unique ID across devices; use a backend/order service for those features.
+- Card selection is intentionally unavailable until a secure payment gateway and server-side verification flow are configured. This site never requests or stores card numbers or CVV.
 - Set `MELBREW_CONFIG.instagramUrl` to the real HTTPS Instagram profile URL to activate the profile links and remove the placeholder.
 - Update the best-seller picks from real sales data. The Special Offers section stays empty until a genuine promotion is announced; add actual customer feedback before publishing reviews.
 

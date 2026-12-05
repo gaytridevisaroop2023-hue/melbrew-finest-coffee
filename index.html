@@ -276,12 +276,73 @@
       <div class="cart-empty"><span aria-hidden="true">☕</span><p>Your bag's taking a little breather.</p><button class="text-link cart-continue" type="button">Find something lovely <span aria-hidden="true">↗</span></button></div>
       <div class="cart-footer">
         <div class="cart-subtotal"><span>Subtotal</span><strong>PKR 0</strong></div>
-        <div class="cart-total"><span>Total</span><strong>PKR 0</strong></div>
-        <p class="cart-note">Sample prices; delivery fees, if any, can be confirmed when ordering.</p>
-        <button class="button button-dark whatsapp-order" type="button">Order on WhatsApp <span aria-hidden="true">↗</span></button>
-        <p class="whatsapp-hint">A WhatsApp message will open. Choose MELBREW from your contacts, or set a number in script.js for direct checkout.</p>
+        <p class="cart-note">Gulshan-e-Iqbal delivery · fee shown at checkout.</p>
+        <button class="button button-dark checkout-trigger" type="button">Continue to checkout <span aria-hidden="true">↗</span></button>
       </div>
     </aside>
+
+    <dialog class="checkout-dialog" id="checkout-dialog" aria-labelledby="checkout-title">
+      <div class="checkout-header">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-rule"></span> MELBREW HOME DELIVERY</p>
+          <h2 id="checkout-title">Your coffee, <em>your way.</em></h2>
+          <p>Delivery is available in Gulshan-e-Iqbal, Karachi.</p>
+        </div>
+        <button class="checkout-close" type="button" aria-label="Close checkout">×</button>
+      </div>
+
+      <form class="checkout-form" id="checkout-form">
+        <div class="checkout-fields">
+          <label for="checkout-name">Your name</label>
+          <input id="checkout-name" name="name" type="text" autocomplete="name" minlength="2" maxlength="80" placeholder="Name for the order" required />
+          <label for="checkout-phone">Phone number</label>
+          <input id="checkout-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" minlength="8" maxlength="20" placeholder="Your contact number" required />
+          <label for="checkout-address">Complete delivery address</label>
+          <textarea id="checkout-address" name="address" rows="3" minlength="10" maxlength="400" autocomplete="street-address" placeholder="House/apartment, street, block, and area in Gulshan-e-Iqbal" required></textarea>
+        </div>
+
+        <fieldset class="payment-options">
+          <legend>Payment method</legend>
+          <label class="payment-option">
+            <input type="radio" name="payment" value="cod" checked />
+            <span><strong>Cash on Delivery</strong><small>Pay when your order arrives.</small></span>
+          </label>
+          <label class="payment-option">
+            <input type="radio" name="payment" value="card" />
+            <span><strong>Debit / Credit Card</strong><small>Secure card payments are not configured yet.</small></span>
+          </label>
+          <p class="payment-notice" id="payment-notice" role="status">Cash on Delivery orders are sent to MELBREW on WhatsApp.</p>
+        </fieldset>
+
+        <label class="delivery-confirm">
+          <input type="checkbox" name="gulshan-delivery" required />
+          <span>My delivery address is in Gulshan-e-Iqbal, Karachi.</span>
+        </label>
+
+        <section class="checkout-summary" aria-labelledby="summary-title">
+          <h3 id="summary-title">Order summary</h3>
+          <div class="checkout-items" id="checkout-items"></div>
+          <div class="summary-row"><span>Subtotal</span><strong id="checkout-subtotal">PKR 0</strong></div>
+          <div class="summary-row"><span>Delivery to Gulshan</span><strong id="checkout-delivery">To confirm</strong></div>
+          <div class="summary-row summary-total"><span>Total</span><strong id="checkout-total">To confirm delivery fee</strong></div>
+          <p class="delivery-fee-note" id="delivery-fee-note">The delivery fee hasn’t been set yet and will be confirmed by MELBREW on WhatsApp.</p>
+        </section>
+
+        <p class="checkout-status" id="checkout-status" role="status" aria-live="polite"></p>
+        <button class="button button-dark place-order" type="submit">Place COD order <span aria-hidden="true">↗</span></button>
+      </form>
+
+      <section class="order-confirmation" id="order-confirmation" hidden aria-live="polite">
+        <span class="confirmation-mark" aria-hidden="true">✓</span>
+        <p class="eyebrow">ORDER DETAILS PREPARED</p>
+        <h3 tabindex="-1">Your order is ready to share.</h3>
+        <p>Order ID: <strong id="confirmation-order-id"></strong></p>
+        <p id="confirmation-message">Send the prepared WhatsApp message to MELBREW to request your order. The shop must confirm availability and delivery fee; this page cannot confirm receipt.</p>
+        <a class="button button-dark confirmation-whatsapp" id="confirmation-whatsapp" href="https://wa.me/" target="_blank" rel="noopener noreferrer">Open WhatsApp <span aria-hidden="true">↗</span></a>
+        <button class="text-link confirmation-close" type="button">Return to bag</button>
+      </section>
+    </dialog>
+
     <div class="toast" role="status" aria-live="polite"></div>
   </body>
 </html>

@@ -2,6 +2,7 @@
 const MELBREW_CONFIG = {
   whatsappPhone: "",
   instagramUrl: "",
+  deliveryFeePKR: null,
 };
 
 const PRODUCTS = {
@@ -32,8 +33,16 @@ const cartFooter = document.querySelector(".cart-footer");
 const cartTrigger = document.querySelector(".cart-trigger");
 const cartClose = document.querySelector(".cart-close");
 const toast = document.querySelector(".toast");
-const whatsappButton = document.querySelector(".whatsapp-order");
-const whatsappHint = document.querySelector(".whatsapp-hint");
+const checkoutDialog = document.querySelector("#checkout-dialog");
+const checkoutTrigger = document.querySelector(".checkout-trigger");
+const checkoutClose = document.querySelector(".checkout-close");
+const checkoutForm = document.querySelector("#checkout-form");
+const checkoutStatus = document.querySelector("#checkout-status");
+const checkoutItems = document.querySelector("#checkout-items");
+const placeOrderButton = document.querySelector(".place-order");
+const paymentNotice = document.querySelector("#payment-notice");
+const orderConfirmation = document.querySelector("#order-confirmation");
+const confirmationWhatsApp = document.querySelector("#confirmation-whatsapp");
 const cart = loadCart();
 let toastTimeout;
 
@@ -109,8 +118,58 @@ function renderCart() {
 
   cartEmpty.classList.toggle("is-visible", itemCount === 0);
   cartFooter.hidden = itemCount === 0;
-  whatsappButton.disabled = itemCount === 0;
-  whatsappHint.hidden = itemCount === 0;
+}
+
+function getDeliveryFee() {
+  const fee = MELBREW_CONFIG.deliveryFeePKR;
+  return Number.isInteger(fee) && fee >= 0 ? fee : null;
+}
+
+function renderCheckoutSummary() {
+  const entries = Object.entries(cart);
+  const subtotal = entries.reduce((sum, [id, quantity]) => sum + PRODUCTS[id].price * quantity, 0);
+  const deliveryFee = getDeliveryFee();
+  checkoutItems.innerHTML = entries.map(([id, quantity]) => {
+    const product = PRODUCTS[id];
+    return `<div class="checkout-item"><span>${product.name} × ${quantity}</span><strong>${formatPrice(product.price * quantity)}</strong></div>`;
+  }).join("");
+  document.querySelector("#checkout-subtotal").textContent = formatPrice(subtotal);
+  document.querySelector("#checkout-delivery").textContent = deliveryFee === null
+    ? "To confirm"
+    : formatPrice(deliveryFee);
+  document.querySelector("#checkout-total").textContent = deliveryFee === null
+    ? "To confirm delivery fee"
+    : formatPrice(subtotal + deliveryFee);
+  document.querySelector("#delivery-fee-note").hidden = deliveryFee !== null;
+}
+
+if (MELBREW_CONFIG.deliveryFeePKR !== null && getDeliveryFee() === null) {
+  console.error("Set MELBREW_CONFIG.deliveryFeePKR to a non-negative whole number or null.");
+}
+
+function updatePaymentMethod() {
+  const payment = checkoutForm.elements.payment.value;
+  const cardSelected = payment === "card";
+  placeOrderButton.disabled = cardSelected;
+  placeOrderButton.innerHTML = cardSelected
+    ? "Card payments unavailable"
+    : 'Place COD order <span aria-hidden="true">↗</span>';
+  paymentNotice.textContent = cardSelected
+    ? "Card payments are unavailable until MELBREW configures a secure payment gateway. No card details are collected here."
+    : "Cash on Delivery orders are sent to MELBREW on WhatsApp.";
+}
+
+function makeOrderId() {
+  const randomId = typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
+    ? crypto.randomUUID().slice(0, 8)
+    : Math.random().toString(36).slice(2, 10);
+  const date = new Date();
+  const dateStamp = [
+    date.getFullYear(),
+    String(date.getMonth() + 1).padStart(2, "0"),
+    String(date.getDate()).padStart(2, "0"),
+  ].join("");
+  return `MB-${dateStamp}-${randomId.toUpperCase()}`;
 }
 
 function showToast(message) {
@@ -193,21 +252,92 @@ document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && cartDrawer.classList.contains("is-open")) setCartOpen(false);
 });
 
-whatsappButton.addEventListener("click", () => {
-  if (Object.keys(cart).length === 0) return;
-  const orderLines = Object.entries(cart).map(([id, quantity]) =>
-    `${quantity} × ${PRODUCTS[id].name} — ${formatPrice(PRODUCTS[id].price * quantity)}`
-  );
-  const total = Object.entries(cart).reduce((sum, [id, quantity]) => sum + PRODUCTS[id].price * quantity, 0);
-  const message = `Hello MELBREW! I'd like to order:\n${orderLines.join("\n")}\nTotal: ${formatPrice(total)}`;
-  const phone = getWhatsAppPhone();
-  if (phone && !isValidWhatsAppPhone(phone)) {
-    showToast("Check the WhatsApp number in script.js and include its country code.");
+function openCheckout() {
+  if (Object.keys(cart).length === 0) {
+    showToast("Add a coffee to your bag before checking out.");
     return;
   }
+  checkoutForm.reset();
+  checkoutStatus.textContent = "";
+  orderConfirmation.hidden = true;
+  checkoutForm.hidden = false;
+  renderCheckoutSummary();
+  updatePaymentMethod();
+  checkoutDialog.showModal();
+  checkoutForm.elements.name.focus();
+}
+
+checkoutTrigger.addEventListener("click", openCheckout);
+checkoutClose.addEventListener("click", () => checkoutDialog.close());
+document.querySelector(".confirmation-close").addEventListener("click", () => checkoutDialog.close());
+checkoutDialog.addEventListener("click", (event) => {
+  if (event.target === checkoutDialog) checkoutDialog.close();
+});
+checkoutForm.addEventListener("change", (event) => {
+  if (event.target.name === "payment") updatePaymentMethod();
+});
+const customerPhoneField = checkoutForm.elements.phone;
+function validateCustomerPhone() {
+  const phone = customerPhoneField.value.trim();
+  const digits = phone.replace(/\D/g, "");
+  const isValid = /^[+]?[\d\s()-]+$/.test(phone) && digits.length >= 8 && digits.length <= 15;
+  customerPhoneField.setCustomValidity(!phone || isValid
+    ? ""
+    : "Enter a valid phone number with 8 to 15 digits.");
+}
+customerPhoneField.addEventListener("input", validateCustomerPhone);
+customerPhoneField.addEventListener("blur", validateCustomerPhone);
+checkoutForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  validateCustomerPhone();
+  if (!checkoutForm.reportValidity()) return;
+
+  if (checkoutForm.elements.payment.value !== "cod") {
+    checkoutStatus.textContent = "Card checkout is unavailable. Select Cash on Delivery or contact MELBREW after a secure gateway is configured.";
+    return;
+  }
+
+  const phone = getWhatsAppPhone();
+  if (phone && !isValidWhatsAppPhone(phone)) {
+    checkoutStatus.textContent = "MELBREW's WhatsApp number needs a valid country code and 8–15 digits in script.js.";
+    return;
+  }
+
+  const formData = new FormData(checkoutForm);
+  const orderId = makeOrderId();
+  const entries = Object.entries(cart);
+  const subtotal = entries.reduce((sum, [id, quantity]) => sum + PRODUCTS[id].price * quantity, 0);
+  const deliveryFee = getDeliveryFee();
+  const total = deliveryFee === null ? null : subtotal + deliveryFee;
+  const orderLines = entries.map(([id, quantity]) =>
+    `${quantity} × ${PRODUCTS[id].name} — ${formatPrice(PRODUCTS[id].price * quantity)}`
+  );
+  const message = [
+    "Hello MELBREW! I'd like to place a home delivery order.",
+    `Order ID: ${orderId}`,
+    `Customer: ${String(formData.get("name")).trim()}`,
+    `Customer phone: ${String(formData.get("phone")).trim()}`,
+    `Delivery address: ${String(formData.get("address")).trim()}`,
+    "Payment: Cash on Delivery",
+    "",
+    "Order items:",
+    ...orderLines,
+    `Subtotal: ${formatPrice(subtotal)}`,
+    `Delivery charge: ${deliveryFee === null ? "To be confirmed by MELBREW" : formatPrice(deliveryFee)}`,
+    `Total: ${total === null ? "Subtotal + delivery charge to be confirmed" : formatPrice(total)}`,
+  ].join("\n");
   const destination = phone ? `https://wa.me/${phone}` : "https://wa.me/";
-  if (!phone) showToast("Choose MELBREW in WhatsApp to send your order.");
-  window.open(`${destination}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+  const whatsappUrl = `${destination}?text=${encodeURIComponent(message)}`;
+
+  confirmationWhatsApp.href = whatsappUrl;
+  document.querySelector("#confirmation-order-id").textContent = orderId;
+  document.querySelector("#confirmation-message").textContent = phone
+    ? "WhatsApp has opened with your order details. Send the message to request the order; MELBREW must confirm receipt, availability, and delivery fee."
+    : "MELBREW's WhatsApp number is not configured on this site. Choose the shop contact in WhatsApp and send the prepared message; MELBREW must confirm receipt, availability, and delivery fee.";
+  window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+  checkoutForm.hidden = true;
+  orderConfirmation.hidden = false;
+  orderConfirmation.querySelector("h3").focus();
 });
 
 const contactForm = document.querySelector("#contact-form");
@@ -218,7 +348,6 @@ const configuredPhone = getWhatsAppPhone();
 if (configuredPhone && isValidWhatsAppPhone(configuredPhone)) {
   contactPhone.href = `tel:+${configuredPhone}`;
   contactPhone.textContent = `+${configuredPhone}`;
-  document.querySelector(".whatsapp-hint").textContent = `Your order will open in WhatsApp for MELBREW at +${configuredPhone}.`;
 } else if (configuredPhone) {
   console.error("Set MELBREW_CONFIG.whatsappPhone to 8–15 digits including the country code.");
 }
