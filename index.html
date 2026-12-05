@@ -136,7 +136,17 @@
           <div><p class="eyebrow"><span class="eyebrow-rule"></span> THE MELBREW MENU</p><h2>Find your <em>favourite.</em></h2></div>
           <p>Twelve ways to take a coffee break.<br />Sample prices in Pakistani rupees.</p>
         </div>
-        <div class="menu-list" aria-label="Coffee menu">
+        <div class="menu-search-row">
+          <label class="menu-search-field" for="menu-search">
+            <span>Search the menu</span>
+            <span class="menu-search-input-wrap">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.2 4.2"></path></svg>
+              <input id="menu-search" type="search" placeholder="Try latte or chocolate" autocomplete="off" aria-controls="coffee-menu-list" />
+            </span>
+          </label>
+          <p class="menu-search-status" id="menu-search-status" role="status" aria-live="polite"></p>
+        </div>
+        <div class="menu-list" id="coffee-menu-list" aria-label="Coffee menu">
           <article class="menu-item"><img class="menu-item-image" src="https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?auto=format&amp;fit=crop&amp;w=520&amp;h=420&amp;q=76" alt="Cappuccino topped with delicate milk foam" loading="lazy" decoding="async" /><div class="menu-item-copy"><h3>Cappuccino</h3><p>Velvety foam, just the right balance.</p></div><span class="menu-price" data-product-price="cappuccino">PKR 650</span><button class="add-small" type="button" data-add="cappuccino" aria-label="Add Cappuccino to cart">Add to cart</button></article>
           <article class="menu-item"><img class="menu-item-image" src="https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?auto=format&amp;fit=crop&amp;w=520&amp;h=420&amp;q=76" alt="Freshly pulled espresso in a demitasse cup" loading="lazy" decoding="async" /><div class="menu-item-copy"><h3>Espresso</h3><p>Rich, smooth, and beautifully bold.</p></div><span class="menu-price" data-product-price="espresso">PKR 450</span><button class="add-small" type="button" data-add="espresso" aria-label="Add Espresso to cart">Add to cart</button></article>
           <article class="menu-item"><img class="menu-item-image" src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&amp;fit=crop&amp;w=520&amp;h=420&amp;q=76" alt="A bold black Americano ready to enjoy" loading="lazy" decoding="async" /><div class="menu-item-copy"><h3>Americano</h3><p>Clean, bold, beautifully uncomplicated.</p></div><span class="menu-price" data-product-price="americano">PKR 550</span><button class="add-small" type="button" data-add="americano" aria-label="Add Americano to cart">Add to cart</button></article>

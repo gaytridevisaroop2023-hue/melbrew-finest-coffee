@@ -25,6 +25,9 @@ const PRODUCTS = {
 const STORAGE_KEY = "melbrew-cart-v1";
 const menuToggle = document.querySelector(".menu-toggle");
 const primaryNav = document.querySelector(".primary-nav");
+const menuSearch = document.querySelector("#menu-search");
+const menuItems = [...document.querySelectorAll("#coffee-menu-list .menu-item")];
+const menuSearchStatus = document.querySelector("#menu-search-status");
 const cartDrawer = document.querySelector("#cart-drawer");
 const cartBackdrop = document.querySelector(".cart-backdrop");
 const cartItems = document.querySelector(".cart-items");
@@ -87,6 +90,22 @@ function renderProductPrices() {
     const product = PRODUCTS[price.dataset.productPrice];
     if (product) price.textContent = formatPrice(product.price);
   });
+}
+
+function filterMenu() {
+  const query = menuSearch.value.trim().toLowerCase();
+  let matchCount = 0;
+
+  menuItems.forEach((item) => {
+    const searchableText = item.querySelector(".menu-item-copy").textContent.toLowerCase();
+    const matches = searchableText.includes(query);
+    item.hidden = !matches;
+    if (matches) matchCount += 1;
+  });
+
+  menuSearchStatus.textContent = matchCount === 0
+    ? `No coffees match "${query}".`
+    : `${matchCount} ${matchCount === 1 ? "coffee" : "coffees"} found.`;
 }
 
 function renderCart() {
@@ -218,6 +237,8 @@ primaryNav.querySelectorAll("a").forEach((link) => {
     primaryNav.classList.remove("is-open");
   });
 });
+
+menuSearch.addEventListener("input", filterMenu);
 
 document.addEventListener("click", (event) => {
   const addButton = event.target.closest("[data-add]");
@@ -412,6 +433,7 @@ contactForm.addEventListener("submit", (event) => {
 
 document.querySelector("#year").textContent = String(new Date().getFullYear());
 renderProductPrices();
+filterMenu();
 renderCart();
 
 if ("IntersectionObserver" in window) {
